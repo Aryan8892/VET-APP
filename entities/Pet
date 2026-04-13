@@ -1,0 +1,71 @@
+{
+  "name": "Pet",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "dog",
+        "cat",
+        "bird",
+        "rabbit",
+        "other"
+      ]
+    },
+    "breed": {
+      "type": "string"
+    },
+    "age": {
+      "type": "number"
+    },
+    "weight": {
+      "type": "number"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female"
+      ]
+    },
+    "color": {
+      "type": "string"
+    },
+    "photo_url": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "medical_notes": {
+      "type": "string"
+    },
+    "vaccinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "next_due": {
+            "type": "string"
+          },
+          "vet": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "species"
+  ]
+}

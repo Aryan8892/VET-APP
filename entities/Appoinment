@@ -1,0 +1,76 @@
+{
+  "name": "Appointment",
+  "type": "object",
+  "properties": {
+    "booking_id": {
+      "type": "string"
+    },
+    "pet_id": {
+      "type": "string"
+    },
+    "pet_name": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "owner_phone": {
+      "type": "string"
+    },
+    "clinic_id": {
+      "type": "string"
+    },
+    "clinic_name": {
+      "type": "string"
+    },
+    "service": {
+      "type": "string",
+      "enum": [
+        "vaccination",
+        "checkup",
+        "grooming",
+        "dental",
+        "surgery",
+        "other"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected",
+        "completed",
+        "rescheduled",
+        "referred"
+      ],
+      "default": "pending"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "vet_notes": {
+      "type": "string"
+    },
+    "referred_to": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "pet_name",
+    "clinic_name",
+    "service",
+    "date",
+    "time"
+  ]
+}

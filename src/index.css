@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 33% 98%;
+    --foreground: 210 20% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 15%;
+    --primary: 193 53% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 50% 79%;
+    --secondary-foreground: 150 30% 20%;
+    --muted: 200 20% 94%;
+    --muted-foreground: 210 10% 50%;
+    --accent: 37 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 200 20% 88%;
+    --input: 200 20% 92%;
+    --ring: 193 53% 55%;
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --paw-blue: 193 53% 55%;
+    --paw-green: 150 50% 79%;
+    --paw-orange: 37 100% 55%;
+    --paw-blue-light: 193 53% 95%;
+    --paw-green-light: 150 50% 95%;
+    --paw-orange-light: 37 100% 95%;
+  }
+
+  .dark {
+    --background: 210 20% 8%;
+    --foreground: 200 20% 95%;
+    --card: 210 20% 12%;
+    --card-foreground: 200 20% 95%;
+    --popover: 210 20% 12%;
+    --popover-foreground: 200 20% 95%;
+    --primary: 193 53% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 30% 30%;
+    --secondary-foreground: 150 50% 90%;
+    --muted: 210 20% 18%;
+    --muted-foreground: 200 15% 55%;
+    --accent: 37 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 20%;
+    --input: 210 20% 18%;
+    --ring: 193 53% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    @apply bg-background text-foreground font-poppins;
+    overflow-x: clip;
+    width: 100%;
+  }
+  /* Hide scrollbars completely while keeping scroll functionality */
+  ::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+    display: none;
+  }
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}
+
+@layer utilities {
+  .paw-gradient {
+    background: linear-gradient(135deg, hsl(var(--paw-blue)) 0%, hsl(var(--paw-green)) 100%);
+  }
+  .paw-gradient-soft {
+    background: linear-gradient(135deg, hsl(var(--paw-blue-light)) 0%, hsl(var(--paw-green-light)) 100%);
+  }
+  .card-shadow {
+    box-shadow: 0 4px 24px rgba(76, 175, 204, 0.08), 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card-shadow-hover {
+    box-shadow: 0 8px 32px rgba(76, 175, 204, 0.15), 0 2px 8px rgba(0,0,0,0.06);
+  }
+  /* Doodle-style stat card backgrounds */
+  .doodle-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  .doodle-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ctext x='5' y='30' font-size='20' fill='%234CAF9C'%3E🐾%3C/text%3E%3Ctext x='45' y='70' font-size='16' fill='%234CAF9C'%3E✚%3C/text%3E%3Ctext x='55' y='25' font-size='14' fill='%234CAF9C'%3E♥%3C/text%3E%3Ctext x='10' y='65' font-size='12' fill='%234CAF9C'%3E🦴%3C/text%3E%3C/svg%3E");
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+}
